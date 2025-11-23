@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Translator } from './components/Translator';
 import { WallOfShame } from './components/WallOfShame';
+import { SubmitModal } from './components/SubmitModal';
 
 type Tab = 'translate' | 'wall';
 
 function App() {
   const [activeTab, setActiveTab] = useState<Tab>('translate');
+  const [showSubmitModal, setShowSubmitModal] = useState(false);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 text-white">
@@ -93,16 +95,24 @@ function App() {
             Made for everyone drowning in corporate speak 💀
           </p>
           <p className="mt-2">
-            <a href="#" className="text-pink-400 hover:text-pink-300 transition-colors">
+            <button
+              onClick={() => setShowSubmitModal(true)}
+              className="text-pink-400 hover:text-pink-300 transition-colors"
+            >
               Submit a Translation
-            </a>
+            </button>
             {' • '}
-            <a href="#" className="text-pink-400 hover:text-pink-300 transition-colors">
-              About
-            </a>
+            <span className="text-gray-500">
+              Built with rage and caffeine
+            </span>
           </p>
         </div>
       </footer>
+
+      {/* Submit Modal */}
+      {showSubmitModal && (
+        <SubmitModal onClose={() => setShowSubmitModal(false)} />
+      )}
     </div>
   );
 }
